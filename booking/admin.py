@@ -20,11 +20,15 @@ class SpecializationAdmin(admin.ModelAdmin):
 
 @admin.register(Specialist)
 class SpecialistAdmin(admin.ModelAdmin):
-    list_display = ["first_name", "last_name", "mode", "price"]
+    list_display = ["first_name", "last_name", "mode", "price", "free_appointments_count"]
     list_filter = ["mode", "specializations"]
     search_fields = ["first_name", "last_name", "bio"]
     filter_horizontal = ["specializations"]
     inlines = [AppointmentInline, ReviewInline]
+
+    @admin.display(description="Wolne terminy")
+    def free_appointments_count(self, obj: Specialist) -> int:
+        return obj.appointments.filter(status="free").count()
 
 
 @admin.register(Appointment)

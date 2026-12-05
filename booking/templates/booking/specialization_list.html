@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Lista specjalności i specjalistów</title>
+</head>
+<body>
+  <h1>Nasze specjalności</h1>
+  <p>Wybierz specjalistę, aby zobaczyć wolne terminy i opinie pacjentów.</p>
+
+  <ul>
+    {% for specialization in specializations %}
+      <li>
+        <p>{{ specialization.name }}</p>
+
+        <small>
+          Specjaliści:
+          {% for specialist in specialization.specialists.all %}
+            <a href="{% url 'booking:specialist_detail' specialist.pk %}">
+                <strong>{{ specialist.first_name }} {{ specialist.last_name }}</strong>
+            </a>
+        {% if not forloop.last %}, {% endif %}
+          {% empty %}
+            brak
+          {% endfor %}
+        </small>
+      </li>
+    {% empty %}
+      <li>Brak specjalistów w bazie. Uruchom <code>python manage.py seed</code>.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>

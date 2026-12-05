@@ -58,6 +58,14 @@ class Command(BaseCommand):
                 "price": 210,
                 "specs": [psychodyn],
             },
+            {
+                "first_name": "Marek",
+                "last_name": "Dąbrowski",
+                "bio": "Psychoterapeutka pracująca w nurcie psychodynamicznym. Prowadzi terapię indywidualną długoterminową oraz terapię par.",
+                "mode": "online",
+                "price": 190,
+                "specs": [psychodyn, pary],
+            },
         ]
 
         specialists: list[Specialist] = []
@@ -108,6 +116,8 @@ class Command(BaseCommand):
             (specialists[1], "Karolina P.", 5, "Świetne podejście do dziecka, syn chętnie przychodzi na spotkania."),
             (specialists[2], "Michał i Agnieszka", 4, "Spotkania pomogły nam spokojniej rozmawiać o trudnych tematach."),
             (specialists[3], "Aleksandra N.", 5, "Uważna i zaangażowana terapeutka, polecam."),
+            (specialists[4], "Zbigniew Sz.", 4, "OK."),
+            (specialists[4], "Magdalena E.", 5, "Pełen profesjonalizm."),
         ]
         for specialist, author, rating, comment in reviews_data:
             Review.objects.create(
