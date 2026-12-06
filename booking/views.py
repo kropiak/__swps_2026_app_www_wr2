@@ -14,7 +14,8 @@ def specialist_list(request: HttpRequest) -> HttpResponse:
     return render(
         request,
         "booking/specialist_list.html",
-        {"specialists": specialists},
+        {"specialists": specialists,
+          "selected_mode": selected_mode,},
     )
 
 
